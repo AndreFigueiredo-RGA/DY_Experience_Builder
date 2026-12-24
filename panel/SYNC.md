@@ -42,3 +42,4 @@ New frames are named `<Page> (V1)`, `<Page> (V2)`, and so on.
 
 ## Repository
 https://github.com/AndreFigueiredo-RGA/DY_Experience_Builder is the source of truth. After every change to files in this folder: git add, commit with a clear message, push to main. Never leave changes only on disk.
+- 24 Dec 2026 (re-sync): v2 now matches the updated frame: hero tile centred on the product; three Story modules (sketch, text, film) replace "Choose your width"; order below is Story modules, The Cable Collection, You May Also Like, Trending Now, services. Figma images saved in assets/figma/.
