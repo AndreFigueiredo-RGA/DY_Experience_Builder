@@ -1,0 +1,45 @@
+/*
+ * The Typekit service used to deliver this font or fonts for use on websites
+ * is provided by Adobe and is subject to these Terms of Use
+ * http://www.adobe.com/products/eulas/tou_typekit. For font license
+ * information, see the list below.
+ *
+ * benton-modern-display:
+ *   - http://typekit.com/eulas/0000000000000000775ab3c8
+ * sweet-sans-pro:
+ *   - http://typekit.com/eulas/00000000000000007735c628
+ *   - http://typekit.com/eulas/00000000000000007735c62d
+ *   - http://typekit.com/eulas/00000000000000007735c62f
+ *
+ * © 2009-2026 Adobe Systems Incorporated. All Rights Reserved.
+ */
+/*{"last_published":"2025-08-26 17:07:14 UTC"}*/
+
+
+
+@font-face {
+font-family:"benton-modern-display";
+src:url("af/43007c/0000000000000000775ab3c8/31/l__85be9c62.bin") format("woff2"),url("af/43007c/0000000000000000775ab3c8/31/d__85be9c62.bin") format("woff"),url("af/43007c/0000000000000000775ab3c8/31/a__85be9c62.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"sweet-sans-pro";
+src:url("af/a3634f/00000000000000007735c628/31/l__15a1bc6a.woff2") format("woff2"),url("af/a3634f/00000000000000007735c628/31/d__15a1bc6a.bin") format("woff"),url("af/a3634f/00000000000000007735c628/31/a__15a1bc6a.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:600;font-stretch:normal;
+}
+
+@font-face {
+font-family:"sweet-sans-pro";
+src:url("af/ab7c40/00000000000000007735c62d/31/l__d5809407.woff2") format("woff2"),url("af/ab7c40/00000000000000007735c62d/31/d__d5809407.bin") format("woff"),url("af/ab7c40/00000000000000007735c62d/31/a__d5809407.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:700;font-stretch:normal;
+}
+
+@font-face {
+font-family:"sweet-sans-pro";
+src:url("af/fde829/00000000000000007735c62f/31/l__bae98ec2.bin") format("woff2"),url("af/fde829/00000000000000007735c62f/31/d__bae98ec2.bin") format("woff"),url("af/fde829/00000000000000007735c62f/31/a__bae98ec2.bin") format("opentype");
+font-display:auto;font-style:normal;font-weight:800;font-stretch:normal;
+}
+
+.tk-benton-modern-display { font-family: "benton-modern-display",serif; }
+.tk-sweet-sans-pro { font-family: "sweet-sans-pro",sans-serif; }
