@@ -1,0 +1,101 @@
+/* Clone Control sidebar. Built from the Figma "Clone Control" frames (Frame 2 / Frame 3): 485px wide,
+   #faf9f7 background, 64px side padding, Inter Bold 16/24, 1px black borders. */
+:host{all:initial}
+.dy{font:700 16px/normal "DY Inter",Inter,"Helvetica Neue",Arial,sans-serif;color:#000;-webkit-font-smoothing:antialiased}
+.dy *{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{position:fixed;top:45%;right:0;width:34px;height:64px;background:#000;color:#fff;border:0;border-radius:3px 0 0 3px;font:700 11px/1 "DY Inter",Inter,Arial,sans-serif;letter-spacing:.14em;writing-mode:vertical-rl;opacity:.85;transition:right .2s}
+.tab:hover{opacity:1}
+aside{position:fixed;top:0;right:-100vw;width:485px;max-width:100vw;height:100vh;background:#faf9f7;border-left:1px solid #d9d8d5;padding:64px 64px 48px;overflow:auto;transition:right .2s}
+.open aside{right:0}.open .tab{right:min(485px,100vw)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;height:18px;margin:0 0 79px}
+.back,.close{display:block;width:19px;height:18px;padding:0;background:none;border:0;line-height:0;cursor:pointer;color:#000}
+.back svg{margin-left:2px}
+.back:hover,.close:hover{opacity:.55}
+.title{margin:0 0 16px;font:700 24px/29px "DY Inter",Inter,"Helvetica Neue",Arial,sans-serif;color:#000}
+/* version dropdowns */
+.vers{display:flex;gap:3px;height:40px}
+.dd{position:relative;flex:1;min-width:0}
+.dd-b{width:100%;height:40px;background:none;border:0;border-bottom:1px solid #000;padding:0;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.dd-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-b svg{flex:none;fill:#000;margin-right:1px}
+.dd ul{display:none;position:absolute;z-index:5;top:41px;left:0;right:0;margin:0;padding:0;list-style:none;background:#fff;border:1px solid #000}
+.dd.open ul{display:block}
+.dd li{height:40px;padding:0 12px;display:flex;align-items:center;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dd li:hover{background:#f0efec}
+.dd li.live{border-top:1px solid #000;font-weight:400}.dd li.on{background:#000;color:#fff}
+/* checkboxes (15px square; checked = 5px centred square) */
+.chk{display:flex;align-items:center;gap:8px;height:19px;cursor:pointer;user-select:none}
+.chk.right{margin:16px 0 0 auto;width:max-content}
+.chk i{position:relative;flex:none;width:15px;height:15px;background:#fff;border:1px solid #000}
+.chk.on i::after{content:"";position:absolute;left:4px;top:4px;width:5px;height:5px;background:#000}
+.chk:hover i{background:#f0efec}
+/* Design / Wireframe */
+.seg{display:flex;margin-top:60px}
+.seg button{flex:1;height:40px;background:#fff;border:1px solid #000;color:#000;padding:0}
+.seg button+button{margin-left:-1px}
+.seg button:hover{background:#f0efec}
+.seg button.on{background:#000;color:#fff}
+hr{margin:60px -64px 0;border:0;border-top:1px solid #d9d8d5;height:0}
+/* extra settings (not in the Figma): same type and checkbox, below the divider */
+.opts{padding-top:32px}
+.opts .chk{margin-top:20px}.opts .chk:first-child{margin-top:0}
+.note{margin:6px 0 0 23px;font:400 13px/1.4 "DY Inter",Inter,"Helvetica Neue",Arial,sans-serif;color:#8a8a85}
+.link{margin:24px 0 0;background:none;border:0;padding:0;font:400 13px/1.4 "DY Inter",Inter,Arial,sans-serif;color:#000;text-decoration:underline;text-underline-offset:3px}
+textarea{display:block;width:100%;margin-top:8px;font:10px/1.4 Menlo,monospace;border:1px solid #000;padding:6px;background:#fff}
+
+.opts[hidden]{display:none}
+
+/* component controller ("Contents"), from the Figma list design: thin left rule, 18px bold name, tiny grey type, RESET at the bottom of each column */
+.comps{padding-top:60px}
+.comps-h{font:700 10px/1 "DY Inter",Inter,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.stacks{margin-top:20px}
+.stacks.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.stack{min-width:0}
+.cbox{position:relative;display:block;margin:0 0 15px;padding:0 0 0 12px;min-height:41px;border-left:1px solid #000;background:transparent;cursor:grab;outline:0}
+.cbox:active{cursor:grabbing}
+.cbox:focus-visible{outline:2px solid #000;outline-offset:3px}
+.cbox:hover{border-left-width:2px;padding-left:11px}
+.cbox.drag{opacity:.35}
+.cbox.over-t::before,.cbox.over-b::after{content:"";position:absolute;left:-1px;right:0;height:2px;background:#000}
+.cbox.over-t::before{top:-9px}.cbox.over-b::after{bottom:-9px}
+.cbox.hid{border-left-style:dashed}.cbox.hid .cl{opacity:.4;text-decoration:line-through}
+.cl{display:flex;flex-direction:column;gap:3px;min-width:0;padding-right:0}
+.cl b{font:700 18px/22px "DY Inter",Inter,Arial,sans-serif;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl em{font:400 10px/12px "DY Inter",Inter,Arial,sans-serif;font-style:normal;color:#c4c3bf;text-transform:uppercase;letter-spacing:.02em}
+.ctl{display:flex;position:absolute;top:0;right:0;gap:2px;opacity:0;pointer-events:none;background:#faf9f7;padding-left:4px;transition:opacity .12s}
+.cbox:hover .ctl,.cbox:focus-within .ctl{opacity:1;pointer-events:auto}
+.ctl button{width:20px;height:20px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;font-size:8px;line-height:1;color:#000}
+.ctl button:hover{background:#000;color:#fff}
+.ctl button:hover svg{filter:invert(1)}
+.ctl svg{width:14px;height:10px}
+.reset{margin:22px 0 0;padding:0;background:none;border:0;font:700 10px/1 "DY Inter",Inter,Arial,sans-serif;text-transform:uppercase;text-decoration:underline;text-underline-offset:2px;color:#000;letter-spacing:.02em}
+.reset:hover{opacity:.55}
+.note0{margin:0;font:400 13px/1.4 "DY Inter",Inter,Arial,sans-serif;color:#8a8a85}
+
+/* added components + "Add component" picker */
+.acts{display:flex;gap:24px;margin-top:22px}
+.acts .reset{margin:0}
+.cbox.added .cl em{color:#8a8a85}
+.ctl button[data-a=rm]{font-size:16px;line-height:1}
+.pk{position:fixed;top:0;right:-100vw;width:440px;max-width:100vw;height:100vh;background:#fff;border-left:1px solid #d9d8d5;padding:48px 32px 32px;overflow:hidden;display:flex;flex-direction:column;transition:right .2s;z-index:1}
+.open .pk.show{right:485px}
+aside{z-index:2}
+.pk-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.pk-top b{font:700 10px/1 "DY Inter",Inter,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.pk-x{width:19px;height:18px;padding:0;background:none;border:0;line-height:0}.pk-x:hover{opacity:.55}
+.pk-for{margin:0 0 10px;font:400 12px/1.3 "DY Inter",Inter,Arial,sans-serif;color:#8a8a85}.pk-for:empty{display:none}
+.pk-q{width:100%;height:40px;padding:0;background:none;border:0;border-bottom:1px solid #000;border-radius:0;font:700 16px/1 "DY Inter",Inter,Arial,sans-serif;color:#000;outline:0}
+.pk-q::placeholder{color:#c4c3bf}
+.pk-pos{display:flex;align-items:center;gap:12px;margin:14px 0 8px}
+.pk-pos span{flex:none;font:700 10px/1 "DY Inter",Inter,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.pk-pos select{flex:1;min-width:0;height:32px;background:#fff;border:1px solid #000;border-radius:0;padding:0 8px;font:400 13px/1 "DY Inter",Inter,Arial,sans-serif;color:#000}
+.pk-list{flex:1;overflow:auto;margin:0 -32px;padding:0 32px 24px}
+.pk-g{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px;padding-top:12px;border-top:1px solid #000}
+.pk-g h3{margin:0;font:700 10px/1 "DY Inter",Inter,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.pk-g span{font:400 10px/1 "DY Inter",Inter,Arial,sans-serif;color:#8a8a85}
+.pk-card{display:block;width:100%;margin:0 0 20px;padding:0;background:none;border:0;text-align:left;cursor:pointer}
+.pk-prev{display:block;position:relative;width:376px;max-width:100%;overflow:hidden;background:#efeeeb;border:1px solid #d9d8d5}
+.pk-card:hover .pk-prev,.pk-card:focus-visible .pk-prev{border-color:#000;outline:0}
+.pk-card b{display:block;margin-top:8px;font:700 14px/18px "DY Inter",Inter,Arial,sans-serif;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-card em{display:block;margin-top:2px;font:400 10px/12px "DY Inter",Inter,Arial,sans-serif;font-style:normal;color:#8a8a85;text-transform:uppercase;letter-spacing:.02em}

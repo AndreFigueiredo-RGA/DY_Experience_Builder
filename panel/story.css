@@ -1,0 +1,22 @@
+:host{display:block}
+.dy-story{position:relative;font-family:Georgia,"Times New Roman",serif;color:#1a1a1a;background:#f7f5f0;padding:96px 6vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.dy-story *{box-sizing:border-box}
+.dy-story.flip .m-img{order:-1}
+.eyebrow{font:500 11px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 20px;color:#8a8a85}
+h2{font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.12;margin:0 0 20px;letter-spacing:.01em}
+p{font-size:16px;line-height:1.7;margin:0 0 24px;max-width:46ch}
+.cta{display:inline-block;font:500 11px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid #1a1a1a;padding-bottom:6px}
+.m-img{aspect-ratio:4/5;background:#e8e4db;overflow:hidden}
+.m-img img{width:100%;height:100%;object-fit:cover;display:block}
+.m-img.ph{display:flex;align-items:center;justify-content:center;color:#8a8a85;font:11px "Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.quote{display:block;text-align:center;background:#1a1a1a;color:#fff;padding:120px 8vw}
+blockquote{margin:0 auto;max-width:900px}
+blockquote p{font-size:clamp(24px,3vw,40px);line-height:1.3;max-width:none;margin:0 0 28px;font-style:italic}
+cite{font:500 11px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-style:normal;color:#bdb8ad}
+.ph-tag{position:absolute;top:12px;left:12px;font:600 9px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:#fff;color:#1a1a1a;border:1px solid #1a1a1a;padding:4px 7px}
+.quote .ph-tag{background:#1a1a1a;color:#fff;border-color:#fff}
+.dy-wf{background:#eee!important;color:#444!important;font-family:Helvetica,Arial,sans-serif!important}
+.dy-wf *{font-family:Helvetica,Arial,sans-serif!important;font-style:normal!important;color:#444!important}
+.dy-wf .m-img{background:#ddd!important;outline:1px solid #bbb}.dy-wf .m-img img{filter:grayscale(1) brightness(0) invert(.88)}
+.dy-wf.quote{background:#e2e2e2!important}
+@media(max-width:800px){.dy-story{grid-template-columns:1fr;padding:64px 24px}}

@@ -1,0 +1,19 @@
+@font-face{font-family:'DY Inter';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'DY Inter';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/inter-latin-700-normal.woff2') format('woff2')}
+/* Wireframe and Schematic views. Applied via classes on <html>. */
+html.dy-wf *,html.dy-wf *::before,html.dy-wf *::after{background-color:transparent!important;color:#555!important;text-shadow:none!important;box-shadow:none!important;border-color:#bbb!important;animation:none!important;transition:none!important;text-decoration-color:#999!important}
+html.dy-wf *:not([data-dy-icon]){background-image:none!important}
+html.dy-wf *:not([class*="icon" i]):not([class*="fa-"]):not([class*="glyph" i]):not(i):not(svg):not(svg *){font-family:Helvetica,Arial,sans-serif!important}
+html.dy-wf body{background:#fff!important}
+html.dy-wf img:not([data-dy-icon]){content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%23e2e2e2'/%3E%3C/svg%3E")!important;background-color:#e2e2e2!important;outline:1px solid #bbb!important}
+html.dy-wf video{filter:grayscale(1) brightness(0) invert(.88)!important;outline:1px solid #bbb!important}
+html.dy-wf button:not(:has(svg)):not(:has(img)):not([class*="icon" i]),html.dy-wf input,html.dy-wf select{border:1px solid #999!important;border-radius:0!important}
+html.dy-sc [data-dy-label]{outline:2px solid #2a5bd7!important;outline-offset:-2px}
+html.dy-sc [data-dy-label]{position:relative}
+html.dy-sc [data-dy-label]::before{content:attr(data-dy-label)!important;position:absolute!important;top:0;left:0;z-index:2147480000;display:block!important;background:#2a5bd7!important;color:#fff!important;font:600 10px/1 Helvetica,Arial,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;pointer-events:none;width:auto!important;height:auto!important;opacity:1!important;transform:none!important}
+html.dy-sc header[data-dy-label]::before{left:260px!important}
+
+html.dy-wf button:has(svg),html.dy-wf a:has(>svg),html.dy-wf button:has(img[data-dy-icon]),html.dy-wf [class*="icon" i]{border-color:transparent!important;outline:0!important}
+
+/* component added from the library, while its markup is still loading */
+[data-dy-added].dy-loading{min-height:160px;background:#ececec}
