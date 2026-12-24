@@ -1,1 +1,11 @@
-{}
+{
+  "08-cable-flex-pdp": [
+    {
+      "id": "v2",
+      "label": "v2 - Big Img",
+      "file": "v2.html",
+      "figma": "632:29865",
+      "built": "2026-12-24"
+    }
+  ]
+}

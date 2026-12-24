@@ -18,7 +18,7 @@ New frames are named `<Page> (V1)`, `<Page> (V2)`, and so on.
    This copies the clone to `<page-folder>/<vN>.html` (the panel script tag comes with it), records the version in `_tools/versions.json` and regenerates `panel/versions.js`. The clone `index.html` is never changed.
 3. Edit `<page-folder>/<vN>.html` so the page matches the Figma frame: reuse the clone's markup, CSS and assets where they match, change only what differs. Download any new Figma assets into `assets/figma/` (temporary Figma URLs expire in 7 days). Keep it self-contained: no external dependencies except what the clone already has.
 4. Check it in a headless browser against the Figma screenshot. Note what does not match.
-5. Label format in the dropdown: `V1 <short name from the frame>`.
+5. Label in the dropdown: the text inside the brackets of the Figma frame name, exactly as written (frame "PDP - Cable Flex X Station (v2 - Big Img)" gives "v2 - Big Img"). The Clone keeps its date label. Pages with no built version keep the placeholder.
 
 ## Finish
 - The panel dropdown and split screen pick the new version up automatically from `panel/versions.js`. The index Versions column counts the Clone plus built versions.
@@ -33,7 +33,7 @@ New frames are named `<Page> (V1)`, `<Page> (V2)`, and so on.
 - Backups of the clone pages before the panel was added are in `_backup/`.
 
 ## Synced so far
-Nothing yet (no V-frames existed on 23 Dec 2026).
+- 24 Dec 2026: 08-cable-flex-pdp v2.html, label "v2 - Big Img" (Figma 632:29865). Dropdown labels use the text inside the brackets of the Figma frame name, exactly as written.
 
 ## Component library ("Add component")
 - panel/library.js (list + metadata) and panel/library/<id>.js (one real block each) + library/css-<page>.js (that page's stylesheet links) are built from the 15 clone pages in _backup/. 67 components in groups Global, Content, Listing, Product detail, Footer and utility.

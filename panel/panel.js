@@ -11,7 +11,7 @@
     return '../panel/';
   })();
   var SHOW_EXTRA_OPTIONS = false; /* set true to bring back Schematic / storytelling / photography toggles in the sidebar */
-  var KEY = 'dyPanel.v2', VER = '20261224a';
+  var KEY = 'dyPanel.v2', VER = '20261224b';
   var DEFAULTS = { open: true, view: 'design', story: false, photos: false, version: 'clone', vl: 'clone', vr: 'v1', split: false };
   var TITLES = { '01-homepage': 'Homepage', '02-womens-gift-guide': 'Gift Guide', '03-womens-lp': 'Women', '04-mens-lp': 'Men', '05-bracelets-plp': 'Bracelets', '06-gold-plp': 'Yellow Gold', '07-engagement-rings-lp': 'Engagement Rings', '08-cable-flex-pdp': 'Cable Flex X Station', '09-sculpted-cable-pdp-gold': 'Sculpted Cable, Gold', '10-sculpted-cable-pdp-silver': 'Sculpted Cable, Silver', '11-cable-flex-pdp-colours': 'Cable Flex, Colours', '12-high-jewelry-necklace-pdp': 'Petals Bib Necklace', '13-high-jewelry-ring-pdp': 'Petals Band Ring', '14-content-diamonds': 'Understanding Diamonds', '15-stories': 'Stories' };
   /* The live site sends "frame-ancestors 'self'", so it cannot be shown inside the panel or the split view.
@@ -618,6 +618,8 @@
 
   /* ---------- start ---------- */
   function start() {
+    /* saved choices may name a version that does not exist on this page (e.g. the old placeholder "v1") */
+    (function () { var ids = versions().map(function (v) { return v.id; }); ['version', 'vl', 'vr'].forEach(function (k) { if (ids.indexOf(state[k]) < 0) state[k] = k === 'vl' ? 'clone' : (k === 'vr' ? firstImproved() : CUR_VER); }); })();
     document.head.appendChild(loadCss('views.css'));
     if (!role) { ui = buildUi(); document.documentElement.appendChild(ui.host); }
     apply();

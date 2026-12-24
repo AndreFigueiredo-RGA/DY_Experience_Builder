@@ -3,5 +3,13 @@
    Fields: id ("v1", "v2"...), label (shown in the dropdown), file, figma (node id of the frame), built (date).
    Empty until the first V1 frame exists in Figma. */
 window.DY_VERSIONS = {
-  /* '01-homepage': [ { id: 'v1', label: 'V1 Name', file: 'v1.html', figma: '452:1234', built: '2027-01-05' } ], */
+  "08-cable-flex-pdp": [
+    {
+      "id": "v2",
+      "label": "v2 - Big Img",
+      "file": "v2.html",
+      "figma": "632:29865",
+      "built": "2026-12-24"
+    }
+  ]
 };
