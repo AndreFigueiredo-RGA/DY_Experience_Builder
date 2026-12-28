@@ -521,20 +521,27 @@
 
 <style id="dy-v2-big-img">
 /* v2 - Big Img (Figma 632:29865).
-   1) Gallery: the first image spans both columns (840 x 525 at 1440 wide), centred on the product; the other six tiles stay 420 x 525 and each pair is swapped (videos on the right).
-   2) Below the gallery: three story modules replace "Choose your width"; then The Cable Collection, You May Also Like, Trending Now, services. */
+   1) Gallery: one column of 840-wide tiles (525 tall, the film 1051), 16px apart; the first photo is centred on the product.
+   2) Info column: new Metal / Size selector, larger price.
+   3) Below the gallery: two story modules (text, film) replace "Choose your width"; then The Cable Collection, You May Also Like, Trending Now, services. */
 @font-face{font-family:"DY Story";font-weight:400;src:url(../panel/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"DY Story";font-weight:500;src:url(../panel/fonts/inter-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"DY Story";font-weight:600;src:url(../panel/fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"DY Story";font-weight:700;src:url(../panel/fonts/inter-latin-700-normal.woff2) format("woff2")}
-.js-image-gallery{flex-wrap:wrap}
-.js-image-gallery>.pdp-img-container:first-child{position:relative;flex:0 0 100%;width:100%;min-width:100%;aspect-ratio:840/525;overflow:hidden}
-.js-image-gallery>.pdp-img-container:first-child a,.js-image-gallery>.pdp-img-container:first-child picture{display:block}
-/* image is 107.857% of the tile wide (906 / 840); the bracelet sits at 58.5% of the photo's height, so it is lifted to the tile's vertical centre */
-.js-image-gallery>.pdp-img-container:first-child img{position:absolute;width:107.857%;max-width:none;height:auto;left:-4.048%;top:-76.18%}
-.js-image-gallery>:nth-child(2){order:2}.js-image-gallery>:nth-child(3){order:1}
-.js-image-gallery>:nth-child(4){order:4}.js-image-gallery>:nth-child(5){order:3}
-.js-image-gallery>:nth-child(6){order:6}.js-image-gallery>:nth-child(7){order:5}
+.primary-images .js-image-gallery{display:flex;flex-direction:column;flex-wrap:nowrap;gap:16px}
+.primary-images .js-image-gallery>.pdp-img-container,.primary-images .js-image-gallery>.pdp-video-container{position:relative;flex:none!important;width:100%!important;min-width:100%!important;max-width:none!important;margin:0;padding:0;aspect-ratio:840/525!important;overflow:hidden}
+.primary-images .js-image-gallery>:nth-child(2){aspect-ratio:840/1051!important}
+.primary-images .js-image-gallery>.pdp-img-container a,.primary-images .js-image-gallery>.pdp-img-container picture{display:block;width:100%;height:100%}
+.primary-images .js-image-gallery>.pdp-img-container img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;padding:0!important}
+.primary-images .js-image-gallery>.pdp-video-container,.primary-images .js-image-gallery>.pdp-video-container .image-gallery-link,.primary-images .js-image-gallery>.pdp-video-container .pdp-video{height:100%}
+.primary-images .js-image-gallery>.pdp-video-container video{width:100%;height:100%;object-fit:cover}
+/* first tile: the photo is 107.857% of the tile wide (906 / 840); the bracelet sits at 58.5% of the photo's height, so it is lifted to the tile's vertical centre */
+.primary-images .js-image-gallery>.pdp-img-container:first-child{order:0}
+.primary-images .js-image-gallery>.pdp-img-container:first-child img{position:absolute;width:107.857%;height:auto;left:-4.048%;top:-76.18%}
+/* order: hero, close-up, room video, tall film, angled, flat, on model */
+.primary-images .js-image-gallery>:nth-child(7){order:1}.primary-images .js-image-gallery>:nth-child(6){order:2}
+.primary-images .js-image-gallery>:nth-child(2){order:3}.primary-images .js-image-gallery>:nth-child(4){order:4}
+.primary-images .js-image-gallery>:nth-child(5){order:5}.primary-images .js-image-gallery>:nth-child(3){order:6}
 .ab-tasty-shortened-pdp-placeholder{display:flex;flex-direction:column}
 .ab-tasty-shortened-pdp-placeholder>.shop-by-width-outter-most-container{display:none}
 .ab-tasty-shortened-pdp-placeholder>.dy-story-wrap{order:0}
@@ -542,19 +549,36 @@
 .ab-tasty-shortened-pdp-placeholder>.recommendations:has(#youMayAlsoLike){order:2}
 .ab-tasty-shortened-pdp-placeholder>.recommendations:has(#recentlyViewed){order:3}
 .ab-tasty-shortened-pdp-placeholder>.servicesModuleContainerPlaceholder{order:4}
+/* new PDP selector (Figma "PDP Selector (4.1)") */
+.js-pdp-pricing-container .sales .value{font-size:36px;line-height:41px}
+.js-pdp-pricing-container .pdp-pricing-container{padding-bottom:49px}
+.product-variations-wrapper>:not(.dy-selector){display:none!important}
+.dy-selector{display:flex!important;flex-direction:column;gap:28px;width:100%;padding:0 0 24px;color:#000;font-family:Arimo,Arial,Helvetica,sans-serif;font-size:12px}
+.dy-selector *{box-sizing:border-box}
+.dy-selector .grp{display:flex;flex-direction:column;gap:12px;width:100%}
+.dy-selector .lab{display:flex;align-items:center;gap:8px;min-height:18px;white-space:nowrap}
+.dy-selector .lab b{font-weight:700;line-height:16px;letter-spacing:.6px;color:#000}
+.dy-selector .lab span{font-weight:400;line-height:18px;color:#707070}
+.dy-selector .sw{display:flex;gap:8px}
+.dy-selector .sw img{display:block;width:44px;height:44px}
+.dy-selector .sizes{display:flex;gap:8px;width:100%}
+.dy-selector .sz{flex:1 1 0;min-width:0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:1px solid #d9d9d9;white-space:nowrap}
+.dy-selector .sz b{font-weight:700;line-height:16px;letter-spacing:.6px;color:#000}
+.dy-selector .sz span{font-weight:400;line-height:18px;color:#707070}
+.dy-selector .sz.on{border:1.5px solid #000}
+.dy-selector .sz.na{border-style:dashed;opacity:.5}
+.dy-selector .find{display:flex;align-items:center;gap:10px;padding:12px;background:#f9f9f9}
+.dy-selector .find i{flex:none;width:24px;height:24px;border:1px solid #000;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 11px/15px Arimo,Arial,sans-serif;letter-spacing:.2px;font-style:normal;color:#000}
+.dy-selector .find u{font-size:12px;line-height:18px;color:#000;text-decoration:underline;text-underline-position:from-font;white-space:nowrap}
+.dy-selector .avail{display:flex;align-items:center;gap:8px;opacity:0;white-space:nowrap}
+.dy-selector .avail img{width:8px;height:8px}
+.dy-selector .avail span{line-height:18px;color:#707070}
 .dy-story-wrap{padding-top:64px;margin-bottom:85px;font-family:"DY Story",Inter,Arial,sans-serif;color:#000;-webkit-font-smoothing:antialiased}
 .dy-story-wrap *{box-sizing:border-box}
 .dy-story{position:relative;width:100%;margin:0;overflow:hidden}
 .dy-story .eyebrow{margin:0;font:600 11px/14px "DY Story",Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#737373}
 .dy-story .link{display:inline-block;margin:0;font:600 11px/14px "DY Story",Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-position:from-font;color:#000;cursor:pointer}
 .dy-story .body{margin:0;font:400 18px/28px "DY Story",Inter,Arial,sans-serif;color:#000}
-/* Sketch */
-.dy-story-sketch{display:flex;height:560px}
-.dy-story-sketch .pic{position:relative;flex:0 0 50%;height:100%;overflow:hidden}
-.dy-story-sketch .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.dy-story-sketch .cap{position:absolute;left:24px;bottom:24px;padding:8px 14px;background:#fff;font:400 12px/18px "DY Story",Inter,Arial,sans-serif;color:#000;white-space:nowrap}
-.dy-story-sketch .copy{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:64px 80px;background:#f6f6f4}
-.dy-story-sketch h2{margin:0;font:700 24px/30px "DY Story",Inter,Arial,sans-serif;text-transform:uppercase;color:#000}
 /* Text */
 .dy-story-text{height:400px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:64px 0;background:#f6f6f4;text-align:center}
 .dy-story-text h2{margin:0;font:500 32px/38px "DY Story",Inter,Arial,sans-serif;text-transform:uppercase;color:#000}
@@ -4057,6 +4081,11 @@ display: inline-block;
             </div>
         
     
+<div class="dy-selector" data-dy-v2="selector">
+<div class="grp"><div class="lab"><b>Metal</b><span>Sterling Silver with 14K Yellow Gold</span></div><div class="sw"><img src="../assets/figma/v2-swatch-silver-14k.svg" alt="Sterling Silver with 14K Yellow Gold"><img src="../assets/figma/v2-swatch-default.svg" alt=""><img src="../assets/figma/v2-swatch-18k.svg" alt=""></div></div>
+<div class="grp"><div class="lab"><b>&#8203;</b><span>&#8203;</span></div><div class="sizes"><div class="sz on"><b>XS</b><span>&le; 5.53 in</span></div><div class="sz"><b>S</b><span>5.5&ndash;6 in</span></div><div class="sz"><b>M</b><span>6&ndash;6.5 in</span></div><div class="sz"><b>L</b><span>6.5&ndash;7 in</span></div><div class="sz na"><b>XL</b><span>7 in +</span></div></div><div class="find"><i>?</i><u>Not sure? Find your size in three steps</u></div></div>
+<div class="avail"><img src="../assets/figma/v2-dot.svg" alt=""><span>Pre-order &middot; estimated ship 12/29/26</span></div>
+</div>
 </div>
 
                             
@@ -4540,7 +4569,6 @@ We’re here to help with style advice, a second opinion, or finding your perfec
         <div class="js-pdp-bottom-content pdp-bottom-content observed">
             
                 <div class="ab-tasty-shortened-pdp-placeholder"><div class="dy-story-wrap" data-dy-story="v2">
-<section class="dy-story dy-story-sketch"><div class="pic"><img src="../assets/figma/v2-story-sketch.png" alt=""><span class="cap">Sketch placeholder: swap in archive drawing</span></div><div class="copy"><p class="eyebrow">From the sketchbook</p><h2>Every cable starts as a drawing</h2><p class="body">David and Sybil Yurman draw before they twist. The line on paper becomes the line in wire, then a piece made to be worn every day.</p><span class="link" role="link">See the drawings</span></div></section>
 <section class="dy-story dy-story-text"><p class="eyebrow">The story</p><h2>A simple idea, twisted</h2><p class="body">Two strands of wire, twisted by hand. Four decades on, the cable is still the line that runs through everything we make.</p><span class="link" role="link">Read the story</span></section>
 <section class="dy-story dy-story-film"><img src="../assets/figma/v2-story-film-still.png" alt=""><div class="scrim"></div><div class="play"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M1 1l18 10L1 21z" fill="#000"/></svg></div><div class="cap"><p class="eyebrow">Film, 1:20</p><h2>The making of Cable</h2></div></section>
 </div>
