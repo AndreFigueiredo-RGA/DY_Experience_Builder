@@ -15,3 +15,6 @@ Double-click `index.html` (no server needed). It lists the 15 pages; each opens 
 ## Working rules
 - `panel/SYNC.md` describes how Figma boards become versions ("sync") and how the component library is built.
 - This repository is the source of truth. After every change to the clone files: commit and push to `main` with a clear message, and bump the cache tag (`VER` in `panel/panel.js` and the `?v=` on each page's script tag and `index.html`).
+
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md): Design in Figma, Place with Claude Code ("sync"), Commit through a pull request.
